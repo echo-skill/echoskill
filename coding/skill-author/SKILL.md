@@ -25,12 +25,34 @@ If the user says they're building for just one platform, evaluate whether the
 skill's purpose is truly platform-specific by nature. Guide them toward portable
 design when feasible.
 
-**Scope of this skill.** This skill is about *portability, progressive
-disclosure, and placement* — making a skill work across agents, structuring it
-so instructions never truncate, and putting it in the right home and tier. For
+**Scope of this skill.** skill-author owns *portability, progressive
+disclosure, placement, config/data architecture, and cross-surface lifecycle*
+— making a skill work across agents, structuring it so instructions never
+truncate, and putting it in the right home and tier. It does **not** re-derive
 the craft of building and evaluating a single skill (drafting, test prompts,
-evals, description-trigger tuning), defer to the agentskills.io spec and, where
-available, Anthropic's `skill-creator` — don't re-derive those basics here.
+evals, description-trigger tuning); that belongs to the agentskills.io spec and
+to a dedicated craft/eval skill such as Anthropic's `skill-creator`.
+
+**skill-author is a portability layer over the craft skill, not a
+replacement.** When a craft/eval skill like `skill-creator` is present, invoke
+it for the draft→test→eval→iterate loop and description tuning, then apply
+skill-author on top for everything above. Three rules govern the overlap:
+
+- **Extend by default** where the craft skill is silent (portability, size
+  cliffs, config/data tiers, reuse tier and PII, install/reconcile) — add,
+  don't contradict.
+- **Adjust only where this skill marks it** — a few Claude-centric craft-skill
+  defaults are unsafe for portable skills; skill-author overrides them only at
+  its **Adjustment** markers. Everywhere else the craft skill stands.
+- **Flag, don't silently override** — a conflict that isn't a marked adjustment
+  is drift; surface it to the user instead of picking a winner. The two skills
+  evolve separately, so it usually means one side needs updating.
+
+When no such craft skill is available (e.g. off-Claude), skill-author stands
+alone: the agentskills.io spec plus the portable craft essentials in
+[references/skill-creator-layering.md](references/skill-creator-layering.md)
+carry the baseline. That reference also holds the full adjustment register and
+the discrepancy-watch.
 
 | Topic | Reference |
 |-------|-----------|
@@ -38,6 +60,7 @@ available, Anthropic's `skill-creator` — don't re-derive those basics here.
 | Data-backed skills (cloud file formats, the `<skill>.skill-data.md` entry file and how to find it, provisioning, in-place writes, capture obligations, close-out audit, child skeleton) | [references/data-backed-skills.md](references/data-backed-skills.md) |
 | Installing locally across agent platforms, building `.skill` bundles, headless testing, publishing workflow, duplicate-install & repo-drift reconciliation, and subagent preloading | [references/install-and-publish.md](references/install-and-publish.md) |
 | Claude desktop app specifics (`.skill` install on macOS, updating in place, the two saved copies and sync lag, comparing reformatted frontmatter) | [references/claude-desktop.md](references/claude-desktop.md) |
+| Layering over a craft/eval skill like `skill-creator`: the invoke-both protocol, the register of points where this skill adjusts it, the discrepancy-watch, and the portable craft essentials to fall back on when it's absent | [references/skill-creator-layering.md](references/skill-creator-layering.md) |
 
 ## First — does this already have a home?
 
@@ -154,6 +177,10 @@ Claude Code supports additional frontmatter keys (`disable-model-invocation`,
 
 ## Progressive Disclosure, Size Limits & Context Architecture
 
+**Adjustment (portability override):** a craft/eval skill may treat these
+limits as soft ideals you can exceed "if needed." For a portable skill they're
+**hard cliffs** — other harnesses truncate at them.
+
 Skills use a **three-tier progressive disclosure model** so agents can carry
 dozens of skills with near-zero baseline context cost:
 
@@ -217,6 +244,11 @@ Use this division of labor between always-on global context and skills:
   and a routing table pointing one level deep to `references/*.md`.
 
 ## Scripts in Skills — supported; instruction-only is a portability choice
+
+**Adjustment (portability override):** a craft/eval skill may tell you to
+bundle scripts freely — right only when targeting one execution-capable agent.
+For a portable skill, instruction-only is the baseline; bundling narrows reach
+(see below).
 
 **Skills can bundle and execute scripts.** The Agent Skills standard defines a
 skill as a directory that can carry `scripts/` alongside `SKILL.md`, and agents
