@@ -109,9 +109,10 @@ files listed by ID. Please don't rename, trash or edit this file by hand.
 
 ### Finding it
 
-1. Search the user's storage for the exact title
-   `<skill-name>.skill-data.md`, **or** for files whose full text contains
-   `skill-data: <skill-name>`.
+1. Run both searches in the user's storage: the exact title
+   `<skill-name>.skill-data.md`, and files whose full text contains
+   `skill-data: <skill-name>`. Either route alone can miss: the name misses
+   a renamed file, the marker misses an edited one.
 2. **Confirm every hit by reading it.** Full-text search matches loosely and
    returns unrelated files; keep only a file whose front matter says
    `kind: SkillData` and `skill-data: <skill-name>`.
@@ -163,14 +164,21 @@ the primary lookup.
 
 ### Declare the binding in the skill
 
-Use the spec's `metadata` field so any agent reading the skill knows where its
-data lives without parsing prose:
+Use the spec's `metadata` field so any agent reading the skill knows it is
+data-backed, and knows the one token that finds its data, without parsing
+prose:
 
 ```yaml
 metadata:
-  data-store: google-drive
-  data-entry: "<name>.skill-data.md"
+  skill-data: <name>
 ```
+
+The value is the skill's `name`. Every lookup route derives from it: the
+entry file's title `<name>.skill-data.md`, its marker line
+`skill-data: <name>`, and the fallback property `skill-data=<name>`. Nothing
+names a storage provider: the skill searches whatever cloud-storage connector
+the session has, and a confirmed hit in more than one place is a duplicate
+like any other (ask, don't guess).
 
 ### Tabs and sections inside a file
 
@@ -298,8 +306,7 @@ name: <name>
 description: >-
   <What the data is and when to use it — log, update, review, revise …>
 metadata:
-  data-store: google-drive
-  data-entry: "<name>.skill-data.md"
+  skill-data: <name>
 ---
 
 # <Title>
@@ -347,9 +354,12 @@ today's tools can't do>
   user-editable.
 - Where properties are still used (the fallback), they are public, not
   app-private, so every agent and client can see them.
+- One metadata key, `skill-data: <name>`, and no storage-provider key: the
+  value is the token every lookup route derives from, and naming a provider
+  would pin one user's storage into a skill meant to work with any stock
+  connector.
 - No pattern-version stamps in child skills: children are identifiable by their
-  `data-store` / `data-entry` metadata, which is enough to find and update
-  them.
+  `skill-data` metadata, which is enough to find and update them.
 - How a child's own source gets updated and versioned stays here, not in each
   child.
 - Deferred until a real case needs them: seeding a new store from scattered
