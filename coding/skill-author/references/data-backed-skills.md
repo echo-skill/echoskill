@@ -66,8 +66,12 @@ own files of different formats; give each its own `skill-data-role`.
 
 ## Discovery convention
 
-Every data-backed skill owns one **entry file**: `<skill-name>.skill-data.md`,
-named with the skill's exact `name`. It is the one file a skill has to find
+Every data-backed skill owns one **entry file**, with two identifiers that the
+skill sets wherever it can: the title `<skill-name>.skill-data.md` and the
+marker line `skill-data: <skill-name>` in its front matter, both using the
+skill's exact `name`. Either one alone must be enough to find it: a title can
+be changed or may not suit the store, and not every tool can search full
+text. It is the one file a skill has to find
 without already knowing an ID; everything else is opened by the IDs it lists.
 File IDs survive renames and moves, so the user can reorganize freely.
 
@@ -97,12 +101,14 @@ settings:                           # optional: a few small per-user settings
 
 This file tells the <skill-name> skill where its data is. The skill finds it
 by its name or by the `skill-data: <skill-name>` line above, then opens the
-files listed by ID. Please don't rename, trash or edit this file by hand.
+files listed by ID. Keep at least one of the two, the name or that line.
+Please don't trash or edit this file by hand.
 ```
 
 - `kind` declares the format; `version` lets it change later.
-- The `skill-data:` line is the **marker**: it finds the file even after a
-  rename.
+- The `skill-data:` line is the **marker**. It finds the file after a rename;
+  the title finds it where full-text search isn't available or the marker is
+  missing.
 - Roles (`data`, `config`, `log`, `attachments`, …) are the keys under
   `files:`, so filenames stay free for people.
 - Secrets never go here, or anywhere in skill data.
@@ -112,10 +118,13 @@ files listed by ID. Please don't rename, trash or edit this file by hand.
 1. Run both searches in the user's storage: the exact title
    `<skill-name>.skill-data.md`, and files whose full text contains
    `skill-data: <skill-name>`. Either route alone can miss: the name misses
-   a renamed file, the marker misses an edited one.
-2. **Confirm every hit by reading it.** Full-text search matches loosely and
-   returns unrelated files; keep only a file whose front matter says
-   `kind: SkillData` and `skill-data: <skill-name>`.
+   a renamed file, the marker misses an edited one or one that doesn't
+   support markers. Combine the hits. Either search alone is enough when
+   the other isn't available.
+2. **Confirm every hit by reading it.** A full-text hit counts only if its
+   front matter says `kind: SkillData` and `skill-data: <skill-name>`, since
+   full-text search matches loosely. An exact-title hit counts even without
+   the marker; if the tools can write, add the marker then.
 3. One confirmed file: use it for the session. More than one: ask which is
    authoritative; don't guess. None: see "Provisioning".
 4. **Read it as raw content** (download its bytes), not through a
@@ -206,8 +215,8 @@ section, ask rather than create a new one.
    empty store that looks like the real one is worse than stopping.
 4. When creating: build each data file in the format the skill specifies,
    write its initial structure exactly as the skill defines it (column
-   headers, JSON skeleton, or document headings), then create the entry file
-   listing them by ID. Create Markdown and JSON as plain files, not converted
+   headers, JSON skeleton, or document headings), then create the entry file,
+   with both its name and its marker, listing them by ID. Create Markdown and JSON as plain files, not converted
    to the provider's document format. Put them in the skill's data folder
    when the tools allow (see "Where files live"), lock the entry file where
    possible, and tell the user where it landed.
@@ -340,9 +349,10 @@ today's tools can't do>
 
 - An entry file found by name or marker, not a file property: stock
   connectors search by title and full text but not custom properties, so a
-  property-only convention locked skills to custom connectors. The name makes
-  it self-describing; the marker survives a rename; the front-matter check
-  rules out loose full-text matches.
+  property-only convention locked skills to custom connectors. Both are set
+  where possible and either alone works: the name makes it self-describing
+  and works without full-text search; the marker survives a rename; the
+  front-matter check rules out loose full-text matches.
 - Markdown with YAML front matter, because `SKILL.md` already uses that
   standard, people can read it, and connectors read Markdown as text. `kind`
   and `version` declare the format; no new file extension, which providers

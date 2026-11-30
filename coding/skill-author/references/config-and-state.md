@@ -116,8 +116,9 @@ local as alternatives, not mirrors.
    vs a web/mobile app of the same vendor are separate memory stores). It's for
    learned prose context, not structured config. Use sparingly.
 4. **Centralized cloud** (per-user files in the user's own cloud account,
-   found through the skill's entry file `<skill-name>.skill-data.md`, which
-   lists them by file ID; see `references/data-backed-skills.md`). The **only
+   found through the skill's entry file, by its name
+   `<skill-name>.skill-data.md` or its marker line, which lists them by file
+   ID; see `references/data-backed-skills.md`). The **only
    cross-surface** option; heaviest; adds a connector dependency and a tamper
    surface. Use when cross-device or multi-user truly requires it. A
    locked file resists casual tampering better than a user-editable one, and
