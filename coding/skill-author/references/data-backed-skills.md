@@ -175,10 +175,9 @@ metadata:
 
 The value is the skill's `name`. Every lookup route derives from it: the
 entry file's title `<name>.skill-data.md`, its marker line
-`skill-data: <name>`, and the fallback property `skill-data=<name>`. Nothing
-names a storage provider: the skill searches whatever cloud-storage connector
-the session has, and a confirmed hit in more than one place is a duplicate
-like any other (ask, don't guess).
+`skill-data: <name>`, and the fallback property `skill-data=<name>`. The skill
+searches whatever cloud-storage connector the session has; a confirmed hit in
+more than one place is a duplicate like any other (ask, don't guess).
 
 ### Tabs and sections inside a file
 
@@ -354,10 +353,6 @@ today's tools can't do>
   user-editable.
 - Where properties are still used (the fallback), they are public, not
   app-private, so every agent and client can see them.
-- One metadata key, `skill-data: <name>`, and no storage-provider key: the
-  value is the token every lookup route derives from, and naming a provider
-  would pin one user's storage into a skill meant to work with any stock
-  connector.
 - No pattern-version stamps in child skills: children are identifiable by their
   `skill-data` metadata, which is enough to find and update them.
 - How a child's own source gets updated and versioned stays here, not in each
