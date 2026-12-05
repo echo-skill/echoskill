@@ -280,9 +280,20 @@ When the user sets a rule, preference, or correction, write it down *now*:
 
 - **Generic process** (how records are structured, how notes are kept) → the
   skill's `SKILL.md`, then version it.
-- **Personal specifics** (their preferences, names, places, identifiers) → the
-  data store (a `skill-data-role=config` file, often a small JSON file, or a
-  `Config` tab in an existing spreadsheet).
+- **Preferences about how things are done** (methods, rulings, opinions,
+  thresholds that are policy, templates) → the skill, when the skill is
+  Patterned: the owner's own method is what such a skill *is*. Write the rule
+  generically, in a reference, and leave any instance it names (a person, an
+  account, an amount) in the data store. In a Generic skill serving many
+  users, one user's preference is that user's data and goes to the data store.
+- **Personal facts** (names, addresses, emails, account and property
+  identifiers, file and folder ids, the user's own amounts) → the data store
+  (the entry file's `settings:`, a small JSON file, or a `Config` tab in an
+  existing spreadsheet).
+
+The test is the tier test in `SKILL.md`: *would another person's copy need a
+different value here?* A different **value** is identity and goes to data. A
+different **opinion** is method and, in a Patterned skill, goes in the skill.
 
 A rule the user had to state twice is evidence one of these writes was missed.
 
@@ -298,6 +309,30 @@ Before a session ends (or on request), compare the conversation against the
 data store and the skill. List anything decided, provided, or refined that
 isn't captured in one of them, and capture it. The `capture-context` skill, if
 available, performs this audit in detail.
+
+## Auditing an existing data-backed skill
+
+Run this when a skill predates the current conventions, or when its data has
+grown beyond facts:
+
+1. **Entry file** — present, named `<skill-name>.skill-data.md`, carrying the
+   marker line, with `kind: SkillData`, a `version`, and every data file listed
+   under `files:` by role. If it is missing, provision it (see "Provisioning");
+   never leave discovery resting on a file property alone.
+2. **Discovery in the skill** — the skill finds the entry file by name or
+   marker first; a property-only lookup is written as the fallback, not the
+   primary route.
+3. **Inventory each data file, section by section** — label every section
+   *method* (how something is done, a ruling, a threshold that is policy, a
+   template), *identity* (a fact another person's copy would hold differently),
+   *record* (a dated entry, decision, or log about a specific thing), or
+   *stale*. Show the user the table before moving anything.
+4. **Move method into the skill** — rewrite each method section generically in
+   the matching reference, leave the instance behind in the data, and delete
+   stale lines. Identity and records stay where they are.
+5. **Edit the data in place** — keep a recoverable version first, then trim
+   section by section; never regenerate or recreate a file to shorten it.
+6. **Re-test from a fresh session** that has only the skill and the data.
 
 ## Versioning the skill itself
 

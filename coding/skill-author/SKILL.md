@@ -35,7 +35,7 @@ available, Anthropic's `skill-creator` — don't re-derive those basics here.
 | Topic | Reference |
 |-------|-----------|
 | Per-user config & state (default-don't-bind seams, discover-or-seed, prose docs as config, 4 storage tiers) | [references/config-and-state.md](references/config-and-state.md) |
-| Data-backed skills (cloud file formats, the entry file (its name and marker) and how to find it, provisioning, in-place writes, capture obligations, close-out audit, child skeleton) | [references/data-backed-skills.md](references/data-backed-skills.md) |
+| Data-backed skills (cloud file formats, the entry file (its name and marker) and how to find it, provisioning, in-place writes, capture obligations, where a preference goes, close-out audit, auditing an existing skill, child skeleton) | [references/data-backed-skills.md](references/data-backed-skills.md) |
 | Installing locally across agent platforms, building `.skill` bundles, headless testing, publishing workflow, duplicate-install & repo-drift reconciliation, and subagent preloading | [references/install-and-publish.md](references/install-and-publish.md) |
 | Claude desktop app specifics (`.skill` install on macOS, updating in place, the two saved copies and sync lag, comparing reformatted frontmatter) | [references/claude-desktop.md](references/claude-desktop.md) |
 
@@ -373,6 +373,13 @@ published) and generality (one-instance ↔ broadly useful):
 
 The test for any fact: *would another person's copy need a different value
 here?* → it's identity → config, not skill.
+
+**In a Patterned skill, the skill is the owner's method and the data holds
+identity only.** How things are done (methods, rulings, opinions, templates)
+goes in the skill, written generically; names, identifiers and the owner's own
+amounts go in the data. A policy written as prose in a data file is a smell: it
+belongs in a reference. (A Generic skill is the reverse case: it serves many
+users, so each user's own policy document stays theirs and is read as config.)
 
 **Reuse-value check — defer, don't duplicate.** Before investing to make
 something Generic, or promoting Patterned → Generic, ask whether the reusable
