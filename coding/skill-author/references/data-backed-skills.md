@@ -105,26 +105,24 @@ opens any files listed by ID. Keep at least one of the two, the name or that lin
 Please don't trash or edit this file by hand.
 ```
 
-- **One file by default.** When this file can hold the skill's data (settings
-  in the front matter, prose in the body), it is the whole data store and
-  `files:` stays empty. Don't split data across several files without a
-  compelling reason. Reasons that hold up:
-  - **Shape:** records that keep growing belong in a spreadsheet, where adding
-    a row doesn't rewrite the file and the user can sort and filter.
-  - **Length:** the file has grown too long to read in full and rewrite whole
-    on each change.
-  - **Access pattern:** one part is needed every session and another only for
-    some tasks, so a session shouldn't have to load both.
-  - **Write pattern:** one part changes constantly (a log) and another rarely
-    (settings), or several sessions write at once and would overwrite each
-    other.
-  - **Sharing:** one part is shared with another person or another skill, or
-    needs different permissions or more care than the rest.
-  - **Editing by hand:** the user wants to work on that part in a grid or a
-    document editor.
-  - **Attachments:** images, scans and other binary files can't live in text.
-
-  "It would be tidier" is not one of them.
+- **The entry file holds what stays put.** Settings, identifiers and standing
+  facts live here, and it is written only when one of them changes, never as a
+  routine part of a session. That keeps it safe to read at the start of every
+  session, keeps its revision history to real changes, and keeps one session's
+  routine writes from damaging another's configuration.
+- **One file is the default.** When the stable data is short enough to read in
+  full every session, this file is the whole data store and `files:` stays
+  empty. Add a file only for a compelling reason, most often a different write
+  pattern:
+  - **Current state** that is rewritten in place to track the latest status
+    goes in its own file, and only when it can't be derived efficiently or
+    reliably from the system that owns it.
+  - **A log** that grows by one entry per run goes in its own file, usually a
+    spreadsheet.
+  - **Stable settings that have become unwieldy** in length or complexity are
+    split off by topic, or by which tasks need them.
+  - Other reasons: a part shared with another person or skill, a part the
+    user edits by hand in a grid or document editor, and attachments.
 - `kind` declares the format; `version` lets it change later.
 - The `skill-data:` line is the **marker**. It finds the file after a rename;
   the title finds it where full-text search isn't available or the marker is
