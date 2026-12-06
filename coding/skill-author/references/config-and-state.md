@@ -92,7 +92,10 @@ local as alternatives, not mirrors.
   convention (look in the current project), and **if it isn't found, ask the
   user where it is** (remember for the session; re-discovery is cheap). This
   keeps the skill generic, avoids a second copy that drifts, and respects that
-  the user's document is the system-of-record.
+  the user's document is the system-of-record. This is for a Generic skill,
+  whose users each bring their own policy. In a Patterned skill the policy is
+  the owner's method and belongs in the skill's references; its data holds
+  identity only (see "Reuse tiers" in `SKILL.md`).
 
 ---
 
