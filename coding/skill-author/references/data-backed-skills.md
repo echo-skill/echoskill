@@ -99,12 +99,17 @@ settings:                           # optional: a few small per-user settings
 
 # <skill-name> skill data
 
-This file tells the <skill-name> skill where its data is. The skill finds it
-by its name or by the `skill-data: <skill-name>` line above, then opens the
-files listed by ID. Keep at least one of the two, the name or that line.
+This file holds the <skill-name> skill's data, or says where it is. The skill
+finds it by its name or by the `skill-data: <skill-name>` line above, then
+opens any files listed by ID. Keep at least one of the two, the name or that line.
 Please don't trash or edit this file by hand.
 ```
 
+- **One file by default.** When this file can hold the skill's data (settings
+  in the front matter, prose in the body), it is the whole data store and
+  `files:` stays empty. Don't split data across several files without a
+  compelling reason: records that keep growing and need a spreadsheet, prose
+  too long to read and rewrite whole, or a file other skills share.
 - `kind` declares the format; `version` lets it change later.
 - The `skill-data:` line is the **marker**. It finds the file after a rename;
   the title finds it where full-text search isn't available or the marker is
