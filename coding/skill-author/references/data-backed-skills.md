@@ -99,12 +99,30 @@ settings:                           # optional: a few small per-user settings
 
 # <skill-name> skill data
 
-This file tells the <skill-name> skill where its data is. The skill finds it
-by its name or by the `skill-data: <skill-name>` line above, then opens the
-files listed by ID. Keep at least one of the two, the name or that line.
+This file holds the <skill-name> skill's data, or says where it is. The skill
+finds it by its name or by the `skill-data: <skill-name>` line above, then
+opens any files listed by ID. Keep at least one of the two, the name or that line.
 Please don't trash or edit this file by hand.
 ```
 
+- **The entry file holds what stays put.** Settings, identifiers and standing
+  facts live here, and it is written only when one of them changes, never as a
+  routine part of a session. That keeps it safe to read at the start of every
+  session, keeps its revision history to real changes, and keeps one session's
+  routine writes from damaging another's configuration.
+- **One file is the default.** When the stable data is short enough to read in
+  full every session, this file is the whole data store and `files:` stays
+  empty. Add a file only for a compelling reason, most often a different write
+  pattern:
+  - **Current state** that is rewritten in place to track the latest status
+    goes in its own file, and only when it can't be derived efficiently or
+    reliably from the system that owns it.
+  - **A log** that grows by one entry per run goes in its own file, usually a
+    spreadsheet.
+  - **Stable settings that have become unwieldy** in length or complexity are
+    split off by topic, or by which tasks need them.
+  - Other reasons: a part shared with another person or skill, a part the
+    user edits by hand in a grid or document editor, and attachments.
 - `kind` declares the format; `version` lets it change later.
 - The `skill-data:` line is the **marker**. It finds the file after a rename;
   the title finds it where full-text search isn't available or the marker is
@@ -278,11 +296,15 @@ so they survive the conversation they were shared in.
 
 When the user sets a rule, preference, or correction, write it down *now*:
 
-- **Generic process** (how records are structured, how notes are kept) → the
-  skill's `SKILL.md`, then version it.
-- **Personal specifics** (their preferences, names, places, identifiers) → the
-  data store (a `skill-data-role=config` file, often a small JSON file, or a
-  `Config` tab in an existing spreadsheet).
+- **How things are done** (how records are structured, how notes are kept,
+  methods, opinions, message templates) → the skill's `SKILL.md` or its
+  references, then version it.
+- **The owner's identifiers** (names, addresses, emails, account, property,
+  file and folder IDs, the owner's own amounts) → the skill's data (the entry
+  file's `settings:`).
+
+Test: would another person's copy need a different value here? If yes, it's
+data.
 
 A rule the user had to state twice is evidence one of these writes was missed.
 
