@@ -83,8 +83,7 @@ local as alternatives, not mirrors.
   happens, how a value is derived) belong in the skill, not a preferences file.
   Mutable, re-derivable state (a "last done" date, a current balance) should be
   read live, never stored stale. Strip those out and a structured config file
-  is frequently left with nothing — or with content that already lives, as
-  prose, in a document the user maintains.
+  is frequently left with nothing.
 
 ---
 
@@ -98,10 +97,8 @@ local as alternatives, not mirrors.
    `~/.config/<name>/` once more than one file is needed). Prefer **JSON over
    YAML** when a stdlib-only reader matters — Python reads `json` with no
    install; `yaml` needs a package (venv). But match the *shape* to the data
-   (see principles): if the user already keeps this as a prose document, the
-   file is **that doc, located in-project or asked-for** — not a new structured
-   schema. Resolve by an absolute, well-known path (XDG base dir, or the
-   discovered doc's path); **never a cwd-relative path or a hardcoded workspace
+   (see principles). Resolve by an absolute, well-known path (XDG base dir);
+   **never a cwd-relative path or a hardcoded workspace
    root** — both break across sessions and machines.
 3. **Agent permanent memory.** Spans sessions, but is typically **per-surface
    and local** — it does **not** sync across agent surfaces (e.g. a CLI agent

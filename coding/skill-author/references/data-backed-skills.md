@@ -296,13 +296,12 @@ so they survive the conversation they were shared in.
 
 When the user sets a rule, preference, or correction, write it down *now*:
 
-- **Generic process** (how records are structured, how notes are kept) → the
-  skill's `SKILL.md`, then version it.
-- **How things are done** (methods, opinions, message templates) → the skill.
+- **How things are done** (how records are structured, how notes are kept,
+  methods, opinions, message templates) → the skill's `SKILL.md` or its
+  references, then version it.
 - **The owner's identifiers** (names, addresses, emails, account, property,
-  file and folder IDs, the owner's own amounts) → the skill's data (a
-  `skill-data-role=config` file, often a small JSON file, or a `Config` tab in
-  an existing spreadsheet).
+  file and folder IDs, the owner's own amounts) → the skill's data (the entry
+  file's `settings:`).
 
 Test: would another person's copy need a different value here? If yes, it's
 data.

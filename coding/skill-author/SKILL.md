@@ -34,7 +34,7 @@ available, Anthropic's `skill-creator` — don't re-derive those basics here.
 
 | Topic | Reference |
 |-------|-----------|
-| Per-user config & state (default-don't-bind seams, discover-or-seed, prose docs as config, 4 storage tiers) | [references/config-and-state.md](references/config-and-state.md) |
+| Per-user config & state (default-don't-bind seams, discover-or-seed, 4 storage tiers) | [references/config-and-state.md](references/config-and-state.md) |
 | Data-backed skills (cloud file formats, the entry file (its name and marker) and how to find it, provisioning, in-place writes, capture obligations, where a preference goes, close-out audit, child skeleton) | [references/data-backed-skills.md](references/data-backed-skills.md) |
 | Installing locally across agent platforms, building `.skill` bundles, headless testing, publishing workflow, duplicate-install & repo-drift reconciliation, and subagent preloading | [references/install-and-publish.md](references/install-and-publish.md) |
 | Claude desktop app specifics (`.skill` install on macOS, updating in place, the two saved copies and sync lag, comparing reformatted frontmatter) | [references/claude-desktop.md](references/claude-desktop.md) |
@@ -307,7 +307,7 @@ When a skill needs per-user configuration or must remember resolved state
 lives deliberately. Read
 [references/config-and-state.md](references/config-and-state.md) for the full
 design patterns ("Default, don't bind", "Discover or seed", cloud-vs-local
-resolution order, and prose documents as config sources).
+resolution order).
 
 **Core principles:**
 
@@ -317,19 +317,15 @@ resolution order, and prose documents as config sources).
 - **Prefer discovery over storage.** Re-derive facts from the system-of-record
   at runtime using **structural signals** (types, subtypes, status), **not
   user-chosen names/labels**. Confirm once and persist only when genuinely
-  ambiguous.
-- **A prose doc is a first-class config source.** Public reference data and
-  domain mechanics belong in the skill; mutable state should be read live. When
-  the user already keeps policy in a written project doc (`*.md`, runbook,
-  standing rules), find and read that doc rather than re-encoding it as JSON.
+  ambiguous. Public reference data and domain mechanics belong in the skill;
+  mutable state should be read live.
 
 **Tiers — cheapest / most portable first:**
 
 1. **Runtime discovery → session memory** — zero storage, self-healing default.
 2. **Local file** — `~/.config/<name>.json` (prefer JSON over YAML for
-   stdlib-only reading) or the user's located prose doc; resolve by absolute XDG
-   or discovered path, **never** a cwd-relative path or hardcoded workspace
-   root.
+   stdlib-only reading); resolve by absolute XDG path, **never** a cwd-relative
+   path or hardcoded workspace root.
 3. **Agent permanent memory** — local per-surface prose context only (does not
    sync across CLI vs. web/mobile app).
 4. **Centralized cloud** — per-user cloud files found through one entry file.
@@ -378,8 +374,6 @@ here?* → it's identity → config, not skill.
   skill.
 - The owner's identifiers (names, addresses, emails, account, property, file
   and folder IDs, the owner's own amounts) go in the skill's data.
-- Test: would another person's copy need a different value here? If yes, it's
-  data.
 
 **Reuse-value check — defer, don't duplicate.** Before investing to make
 something Generic, or promoting Patterned → Generic, ask whether the reusable
