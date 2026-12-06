@@ -108,8 +108,23 @@ Please don't trash or edit this file by hand.
 - **One file by default.** When this file can hold the skill's data (settings
   in the front matter, prose in the body), it is the whole data store and
   `files:` stays empty. Don't split data across several files without a
-  compelling reason: records that keep growing and need a spreadsheet, prose
-  too long to read and rewrite whole, or a file other skills share.
+  compelling reason. Reasons that hold up:
+  - **Shape:** records that keep growing belong in a spreadsheet, where adding
+    a row doesn't rewrite the file and the user can sort and filter.
+  - **Length:** the file has grown too long to read in full and rewrite whole
+    on each change.
+  - **Access pattern:** one part is needed every session and another only for
+    some tasks, so a session shouldn't have to load both.
+  - **Write pattern:** one part changes constantly (a log) and another rarely
+    (settings), or several sessions write at once and would overwrite each
+    other.
+  - **Sharing:** one part is shared with another person or another skill, or
+    needs different permissions or more care than the rest.
+  - **Editing by hand:** the user wants to work on that part in a grid or a
+    document editor.
+  - **Attachments:** images, scans and other binary files can't live in text.
+
+  "It would be tidier" is not one of them.
 - `kind` declares the format; `version` lets it change later.
 - The `skill-data:` line is the **marker**. It finds the file after a rename;
   the title finds it where full-text search isn't available or the marker is
