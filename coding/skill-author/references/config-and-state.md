@@ -85,17 +85,6 @@ local as alternatives, not mirrors.
   read live, never stored stale. Strip those out and a structured config file
   is frequently left with nothing — or with content that already lives, as
   prose, in a document the user maintains.
-- **A prose doc the skill locates is a first-class config source.** When the
-  user already keeps the relevant policy as a written document (a project
-  `*.md`, a runbook, a standing-rules file), the right "load settings" seam is
-  to **find that doc and read it**, not to re-encode it as JSON. Locate it by
-  convention (look in the current project), and **if it isn't found, ask the
-  user where it is** (remember for the session; re-discovery is cheap). This
-  keeps the skill generic, avoids a second copy that drifts, and respects that
-  the user's document is the system-of-record. This is for a Generic skill,
-  whose users each bring their own policy. In a Patterned skill the policy is
-  the owner's method and belongs in the skill's references; its data holds
-  identity only (see "Reuse tiers" in `SKILL.md`).
 
 ---
 
